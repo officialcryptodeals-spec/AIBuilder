@@ -1,16 +1,15 @@
 const express = require('express');
 const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
 const pool = require('../db');
 const { logger } = require('../middleware/logger');
 const { asyncHandler, ValidationError, AuthenticationError, ConflictError, NotFoundError } = require('../middleware/errorHandler');
-const { generateTokens, verifyRefreshToken, tokenBlacklist } = require('../middleware/auth');
+const { generateTokens, verifyRefreshToken, authenticate, logout } = require('../middleware/auth');
+const { tokenBlacklist } = require('../services/redis');
 const { validate, rules } = require('../middleware/validation');
 
 const router = express.Router();
 
 // Constants
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 const MAX_LOGIN_ATTEMPTS = 5;
 const LOCKOUT_DURATION = 15 * 60 * 1000; // 15 minutes
 
@@ -161,6 +160,7 @@ router.post('/signin', rules.signin, asyncHandler(async (req, res) => {
 // Refresh token
 router.post('/refresh', verifyRefreshToken, asyncHandler(async (req, res) => {
   const userId = req.userId;
+  const refreshToken = req.refreshToken;
   
   // Get current token version
   const result = await pool.query(
@@ -172,25 +172,58 @@ router.post('/refresh', verifyRefreshToken, asyncHandler(async (req, res) => {
     throw new NotFoundError('User');
   }
   
-  const { accessToken, refreshToken } = generateTokens(userId, result.rows[0].token_version);
+  // Invalidate old refresh token and generate new ones
+  const { accessToken, refreshToken: newRefreshToken } = generateTokens(
+    userId, 
+    result.rows[0].token_version
+  );
+  
+  // Store new refresh token
+  await tokenBlacklist.storeRefreshToken(userId, newRefreshToken);
   
   res.json({
     accessToken,
-    refreshToken,
+    refreshToken: newRefreshToken,
     expiresIn: 900
   });
 }));
 
-// Logout
-router.post('/logout', asyncHandler(async (req, res) => {
-  const authHeader = req.headers.authorization;
+// Logout with Redis-based token blacklisting
+router.post('/logout', authenticate, asyncHandler(async (req, res) => {
+  const { allDevices } = req.body;
+  const userId = req.userId;
   
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    const token = authHeader.split(' ')[1];
-    tokenBlacklist.add(token);
+  // Blacklist current access token
+  if (req.token) {
+    await tokenBlacklist.blacklistToken(req.token);
   }
   
-  res.json({ message: 'Logged out successfully' });
+  // Invalidate refresh token
+  await tokenBlacklist.invalidateUserRefreshTokens(userId);
+  
+  // If allDevices flag is set, invalidate all tokens for user
+  if (allDevices) {
+    await tokenBlacklist.blacklistAllUserTokens(userId, req.token);
+  }
+  
+  logger.info('User logged out', { userId, allDevices: allDevices || false });
+  
+  res.json({ 
+    message: 'Logged out successfully',
+    allDevices: allDevices || false
+  });
+}));
+
+// Logout from all devices (convenience endpoint)
+router.post('/logout-all', authenticate, asyncHandler(async (req, res) => {
+  const userId = req.userId;
+  
+  // Blacklist all tokens
+  await tokenBlacklist.blacklistAllUserTokens(userId, req.token);
+  
+  logger.info('User logged out from all devices', { userId });
+  
+  res.json({ message: 'Logged out from all devices successfully' });
 }));
 
 // Get current user
