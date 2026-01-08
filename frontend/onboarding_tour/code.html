@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Onboarding Tour - AppGenCanvas</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Noto+Sans:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0F766E","accent": "#F59E0B","accent-hover": "#D97706",
+                        "background-light": "#F8FAFC","background-dark": "#0F172A","card-dark": "#1E293B","border-dark": "#334155","text-secondary": "#94A3B8"},
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-dark text-white font-body">
+<div class="fixed inset-0 flex items-center justify-center px-4 z-50">
+<div class="w-full max-w-2xl">
+
+<!-- Slide Container -->
+<div id="slideContainer" class="space-y-8">
+
+<!-- Slide 1: Welcome -->
+<div class="slide active">
+<div class="bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl p-12 text-center">
+<div class="w-20 h-20 bg-primary/30 rounded-2xl flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-5xl text-primary">auto_awesome</span>
+</div>
+<h1 class="text-4xl font-bold text-white mb-3">Welcome to AppGenCanvas</h1>
+<p class="text-text-secondary text-lg mb-8">Turn your ideas into production-ready apps in minutes, with built-in AI-powered cleanup and security scanning.</p>
+<div class="flex gap-4 justify-center">
+<button class="nextBtn bg-primary hover:bg-teal-700 text-white font-bold px-6 py-3 rounded-lg transition-colors">
+<span class="flex items-center gap-2">Next Step <span class="material-symbols-outlined">arrow_forward</span></span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Slide 2: Vibe Coding Explained -->
+<div class="slide hidden">
+<div class="bg-gradient-to-br from-amber-900/30 to-primary/30 rounded-2xl p-12">
+<h2 class="text-3xl font-bold text-white mb-4">What is Vibe Coding?</h2>
+<p class="text-text-secondary mb-6">Vibe Coding is describing your app's "vibe" in plain English, and letting AI handle the code generation. No syntax knowledge needed.</p>
+
+<div class="grid grid-cols-2 gap-4 mb-8">
+<div class="bg-card-dark border border-border-dark rounded-lg p-4">
+<p class="text-accent font-semibold text-sm mb-2">❌ Old Way</p>
+<p class="text-text-secondary text-xs leading-relaxed">Wrestle with code syntax, debug endpoints, deploy manually.</p>
+</div>
+<div class="bg-card-dark border border-border-dark rounded-lg p-4">
+<p class="text-primary font-semibold text-sm mb-2">✅ AI Way</p>
+<p class="text-text-secondary text-xs leading-relaxed">Describe your idea, AI builds it, we scan for security issues.</p>
+</div>
+</div>
+
+<p class="text-text-secondary text-sm mb-6"><strong class="text-white">Example:</strong> "Dark theme shoe store with AI product recommendations" → Full app in 2 minutes.</p>
+
+<div class="flex gap-4">
+<button class="prevBtn bg-border-dark hover:bg-[#4a5f7f] text-white font-bold px-4 py-2 rounded-lg transition-colors">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined">arrow_back</span> Back</span>
+</button>
+<button class="nextBtn bg-primary hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-lg transition-colors">
+<span class="flex items-center gap-2">Next <span class="material-symbols-outlined">arrow_forward</span></span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Slide 3: Slop Scanner & Auto-Refactor -->
+<div class="slide hidden">
+<div class="bg-gradient-to-br from-red-900/30 to-amber-900/30 rounded-2xl p-12">
+<h2 class="text-3xl font-bold text-white mb-4">🔒 Slop Scanner: Your Code's Guardian</h2>
+<p class="text-text-secondary mb-6">AI-generated code can have security, performance, and best-practice issues. That's where Slop Scanner comes in.</p>
+
+<div class="space-y-3 mb-8">
+<div class="bg-red-900/20 border border-red-700/50 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-red-500 flex-shrink-0">security</span>
+<div>
+<p class="text-white text-sm font-semibold">Security</p>
+<p class="text-text-secondary text-xs">Input validation, XSS prevention, auth flows</p>
+</div>
+</div>
+<div class="bg-amber-900/20 border border-amber-700/50 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-amber-500 flex-shrink-0">speed</span>
+<div>
+<p class="text-white text-sm font-semibold">Performance</p>
+<p class="text-text-secondary text-xs">Unoptimized re-renders, bundle size, caching</p>
+</div>
+</div>
+<div class="bg-primary/20 border border-primary/50 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-primary flex-shrink-0">check_circle</span>
+<div>
+<p class="text-white text-sm font-semibold">Best Practices</p>
+<p class="text-text-secondary text-xs">React patterns, accessibility, error handling</p>
+</div>
+</div>
+</div>
+
+<p class="text-text-secondary text-sm mb-6">Every fix comes with a plain-English explanation, so you learn while we refactor.</p>
+
+<div class="flex gap-4">
+<button class="prevBtn bg-border-dark hover:bg-[#4a5f7f] text-white font-bold px-4 py-2 rounded-lg transition-colors">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined">arrow_back</span> Back</span>
+</button>
+<button class="nextBtn bg-primary hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-lg transition-colors">
+<span class="flex items-center gap-2">Next <span class="material-symbols-outlined">arrow_forward</span></span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Slide 4: Your Journey Ahead -->
+<div class="slide hidden">
+<div class="bg-gradient-to-br from-primary/20 to-accent/20 rounded-2xl p-12">
+<h2 class="text-3xl font-bold text-white mb-4">🚀 Your Journey Ahead</h2>
+<p class="text-text-secondary mb-6">Here's how vibe coders build apps with us:</p>
+
+<div class="space-y-2 mb-8">
+<div class="flex gap-3 items-start">
+<span class="bg-primary text-background-dark font-bold rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0 text-sm">1</span>
+<div><p class="text-white font-semibold">Describe your idea</p><p class="text-text-secondary text-sm">Tell us the vibe, not the code</p></div>
+</div>
+<div class="flex gap-3 items-start">
+<span class="bg-primary text-background-dark font-bold rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0 text-sm">2</span>
+<div><p class="text-white font-semibold">AI generates your app</p><p class="text-text-secondary text-sm">Live preview while it builds</p></div>
+</div>
+<div class="flex gap-3 items-start">
+<span class="bg-primary text-background-dark font-bold rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0 text-sm">3</span>
+<div><p class="text-white font-semibold">Slop Scanner checks it</p><p class="text-text-secondary text-sm">Automatic security & performance audit</p></div>
+</div>
+<div class="flex gap-3 items-start">
+<span class="bg-primary text-background-dark font-bold rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0 text-sm">4</span>
+<div><p class="text-white font-semibold">Auto-refactor & learn</p><p class="text-text-secondary text-sm">See before/after diffs with explanations</p></div>
+</div>
+<div class="flex gap-3 items-start">
+<span class="bg-primary text-background-dark font-bold rounded-full w-7 h-7 flex items-center justify-center flex-shrink-0 text-sm">5</span>
+<div><p class="text-white font-semibold">One-click deploy</p><p class="text-text-secondary text-sm">Live on Vercel or Expo in seconds</p></div>
+</div>
+</div>
+
+<div class="flex gap-4">
+<button class="prevBtn bg-border-dark hover:bg-[#4a5f7f] text-white font-bold px-4 py-2 rounded-lg transition-colors">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined">arrow_back</span> Back</span>
+</button>
+<button id="startBtn" onclick="window.location.href='../project_dashboard/code.html'" class="bg-primary hover:bg-teal-700 text-white font-bold px-6 py-2 rounded-lg transition-colors">
+<span class="flex items-center gap-2">Let's Build! <span class="material-symbols-outlined">rocket_launch</span></span>
+</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Slide Indicators -->
+<div class="fixed bottom-6 left-0 right-0 flex justify-center gap-2">
+<button class="indicator active w-2.5 h-2.5 rounded-full bg-primary transition-all" data-slide="0"></button>
+<button class="indicator w-2.5 h-2.5 rounded-full bg-border-dark hover:bg-text-secondary transition-all" data-slide="1"></button>
+<button class="indicator w-2.5 h-2.5 rounded-full bg-border-dark hover:bg-text-secondary transition-all" data-slide="2"></button>
+<button class="indicator w-2.5 h-2.5 rounded-full bg-border-dark hover:bg-text-secondary transition-all" data-slide="3"></button>
+</div>
+
+</div>
+</div>
+
+<script>
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+  const indicators = document.querySelectorAll('.indicator');
+
+  function showSlide(n) {
+    if (n >= slides.length) n = 0;
+    if (n < 0) n = slides.length - 1;
+    
+    slides.forEach(s => s.classList.add('hidden'));
+    indicators.forEach(i => i.classList.remove('bg-primary'));
+    
+    slides[n].classList.remove('hidden');
+    indicators[n].classList.add('bg-primary');
+    currentSlide = n;
+  }
+
+  // Next buttons
+  document.querySelectorAll('.nextBtn').forEach(btn => {
+    btn.addEventListener('click', () => showSlide(currentSlide + 1));
+  });
+
+  // Previous buttons
+  document.querySelectorAll('.prevBtn').forEach(btn => {
+    btn.addEventListener('click', () => showSlide(currentSlide - 1));
+  });
+
+  // Indicator buttons
+  indicators.forEach((indicator, index) => {
+    indicator.addEventListener('click', () => showSlide(index));
+  });
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
+    if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+  });
+</script>
+
+<!-- Back to Top Button -->
+<button id="backToTopBtn" class="fixed bottom-8 right-8 z-40 p-3 rounded-full bg-primary hover:bg-blue-700 text-white shadow-lg opacity-0 invisible transition-all duration-300" title="Back to top" style="transform: translateY(20px);">
+  <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<script>
+  // Back to Top Button functionality
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+      backToTopBtn.classList.remove('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(0)';
+    } else {
+      backToTopBtn.classList.add('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(20px)';
+    }
+  });
+  
+  backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+</script>
+
+</body></html>

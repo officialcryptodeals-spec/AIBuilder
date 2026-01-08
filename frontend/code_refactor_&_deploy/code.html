@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Code Refactor & Deploy - AppGenCanvas</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Noto+Sans:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0F766E","accent": "#F59E0B","accent-hover": "#D97706",
+                        "background-light": "#F8FAFC","background-dark": "#0F172A","card-dark": "#1E293B","border-dark": "#334155","text-secondary": "#94A3B8"},
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24 }
+        .code-block { font-family: 'Courier New', monospace; }
+        .diff-add { background-color: rgba(34, 197, 94, 0.1); border-left: 3px solid #22c55e; }
+        .diff-remove { background-color: rgba(239, 68, 68, 0.1); border-left: 3px solid #ef4444; }
+        .diff-neutral { background-color: rgba(148, 163, 184, 0.05); border-left: 3px solid #64748b; }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 w-full border-b border-border-dark bg-[#0F172A]/80 backdrop-blur-md">
+<div class="layout-container flex h-full grow flex-col max-w-[1280px] mx-auto px-4 sm:px-8">
+<div class="flex items-center justify-between whitespace-nowrap py-4">
+<a href="../app_generation_canvas_1/code.html" class="flex items-center gap-3 text-white cursor-pointer select-none hover:opacity-80 transition-opacity">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">deployed_code</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em] text-primary">AppGenCanvas</h2>
+</a>
+<span class="text-sm text-text-secondary">Code Refactor & Deploy</span>
+<div class="flex items-center gap-2">
+<button id="expertToggle" class="text-xs font-semibold text-text-secondary hover:text-white px-3 py-2 rounded-lg border border-border-dark hover:border-primary transition-colors">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">settings</span> Expert
+</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<main class="flex-1 flex flex-col">
+
+<!-- Tabbed Navigation -->
+<div class="border-b border-border-dark bg-[#0F172A] px-4 sm:px-8 flex gap-4 sticky top-16 z-40">
+<button class="tab-btn active py-4 px-4 text-sm font-semibold text-white border-b-2 border-primary" data-tab="import">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">upload_file</span> Import MVP
+</span>
+</button>
+<button class="tab-btn py-4 px-4 text-sm font-semibold text-text-secondary hover:text-white border-b-2 border-transparent" data-tab="editor">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">code</span> Code Editor
+</span>
+</button>
+<button class="tab-btn py-4 px-4 text-sm font-semibold text-text-secondary hover:text-white border-b-2 border-transparent" data-tab="diffs">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">difference</span> Refactoring Diffs
+</span>
+</button>
+<button class="tab-btn py-4 px-4 text-sm font-semibold text-text-secondary hover:text-white border-b-2 border-transparent" data-tab="deploy">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span> Deploy
+</span>
+</button>
+</div>
+
+<!-- TAB 1: Import MVP -->
+<div id="import-tab" class="tab-content flex-1 px-4 sm:px-8 py-8">
+<div class="max-w-4xl">
+<div class="mb-6">
+<h1 class="text-3xl font-bold text-white mb-2">Import Your Existing MVP</h1>
+<p class="text-text-secondary">Upload code from Cursor, v0, Bolt, or GitHub and let Slop Scanner clean it up</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+<!-- File Upload Area -->
+<div class="border-2 border-dashed border-primary/50 rounded-xl p-8 bg-primary/5 hover:bg-primary/10 transition-colors cursor-pointer text-center" id="uploadArea">
+<div class="flex flex-col items-center gap-4">
+<div class="w-16 h-16 bg-primary/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">cloud_upload</span>
+</div>
+<div>
+<p class="text-white font-semibold">Drag & drop your code</p>
+<p class="text-text-secondary text-sm">or click to browse ZIP, JSON, or raw code files</p>
+</div>
+<input type="file" id="fileInput" class="hidden" accept=".zip,.json,.js,.jsx,.ts,.tsx,.py,.html"/>
+</div>
+</div>
+
+<!-- Template Options -->
+<div class="space-y-3">
+<p class="text-white font-semibold text-sm">Or choose a source:</p>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-3 border border-border-dark rounded-lg hover:border-primary hover:bg-card-dark transition-colors text-left">
+<span class="flex items-center gap-2 text-sm font-semibold text-white">
+<span class="material-symbols-outlined text-[18px]">terminal</span> Cursor
+</span>
+<p class="text-xs text-text-secondary mt-1">Copy-paste your .cursor code</p>
+</button>
+<button class="p-3 border border-border-dark rounded-lg hover:border-primary hover:bg-card-dark transition-colors text-left">
+<span class="flex items-center gap-2 text-sm font-semibold text-white">
+<span class="material-symbols-outlined text-[18px]">verified</span> v0
+</span>
+<p class="text-xs text-text-secondary mt-1">Export v0 project as ZIP</p>
+</button>
+<button class="p-3 border border-border-dark rounded-lg hover:border-primary hover:bg-card-dark transition-colors text-left">
+<span class="flex items-center gap-2 text-sm font-semibold text-white">
+<span class="material-symbols-outlined text-[18px]">github</span> GitHub
+</span>
+<p class="text-xs text-text-secondary mt-1">Connect your GitHub repo</p>
+</button>
+<button class="p-3 border border-border-dark rounded-lg hover:border-primary hover:bg-card-dark transition-colors text-left">
+<span class="flex items-center gap-2 text-sm font-semibold text-white">
+<span class="material-symbols-outlined text-[18px]">folder_zip</span> Replit
+</span>
+<p class="text-xs text-text-secondary mt-1">Export from Replit</p>
+</button>
+</div>
+</div>
+</div>
+
+<div class="bg-card-dark border border-border-dark rounded-xl p-6">
+<h3 class="text-white font-semibold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500">lightbulb</span> How It Works
+</h3>
+<ol class="space-y-2 text-sm text-text-secondary">
+<li><strong class="text-white">1. Upload:</strong> Drag your code or connect your source</li>
+<li><strong class="text-white">2. Scan:</strong> Slop Scanner analyzes for security, performance, best practices</li>
+<li><strong class="text-white">3. Refactor:</strong> Auto-fix suggestions with before/after diffs</li>
+<li><strong class="text-white">4. Test:</strong> Run basic validation and preview fixes</li>
+<li><strong class="text-white">5. Deploy:</strong> One-click deployment to Vercel/Expo</li>
+</ol>
+</div>
+</div>
+</div>
+
+<!-- TAB 2: Code Editor -->
+<div id="editor-tab" class="tab-content hidden flex-1 px-4 sm:px-8 py-8">
+<div class="max-w-6xl">
+<div class="mb-4 flex items-center justify-between">
+<div>
+<h2 class="text-2xl font-bold text-white">Code Editor</h2>
+<p class="text-text-secondary text-sm">Expert Mode: Edit code directly with real-time syntax checking</p>
+</div>
+<button class="bg-primary hover:bg-teal-700 text-white font-semibold px-4 py-2 rounded-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span> Auto-Save Enabled
+</button>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<!-- File Tree -->
+<div class="border border-border-dark rounded-lg bg-card-dark overflow-hidden">
+<div class="p-4 border-b border-border-dark">
+<p class="text-xs font-semibold text-text-secondary uppercase">Project Files</p>
+</div>
+<div class="p-3 space-y-1 max-h-96 overflow-y-auto">
+<div class="flex items-center gap-2 px-2 py-1 rounded bg-primary/10 text-primary text-xs font-semibold cursor-pointer hover:bg-primary/20">
+<span class="material-symbols-outlined text-[16px]">description</span> LoginForm.tsx
+</div>
+<div class="flex items-center gap-2 px-2 py-1 rounded text-text-secondary text-xs cursor-pointer hover:bg-border-dark">
+<span class="material-symbols-outlined text-[16px]">description</span> SocialAuth.tsx
+</div>
+<div class="flex items-center gap-2 px-2 py-1 rounded text-text-secondary text-xs cursor-pointer hover:bg-border-dark">
+<span class="material-symbols-outlined text-[16px]">description</span> Onboarding.tsx
+</div>
+<div class="flex items-center gap-2 px-2 py-1 rounded text-text-secondary text-xs cursor-pointer hover:bg-border-dark">
+<span class="material-symbols-outlined text-[16px]">folder</span> utils/
+</div>
+<div class="flex items-center gap-2 px-2 py-1 rounded text-text-secondary text-xs cursor-pointer hover:bg-border-dark pl-6">
+<span class="material-symbols-outlined text-[16px]">description</span> auth.ts
+</div>
+</div>
+</div>
+
+<!-- Code Editor -->
+<div class="lg:col-span-2 border border-border-dark rounded-lg bg-card-dark overflow-hidden flex flex-col">
+<div class="p-3 border-b border-border-dark bg-[#1a1f2e] flex items-center justify-between">
+<p class="text-xs font-semibold text-text-secondary">LoginForm.tsx</p>
+<div class="flex gap-2">
+<button class="text-xs text-text-secondary hover:text-white px-2 py-1 rounded hover:bg-border-dark transition-colors">Format</button>
+<button class="text-xs text-text-secondary hover:text-white px-2 py-1 rounded hover:bg-border-dark transition-colors">Help</button>
+</div>
+</div>
+<pre class="flex-1 p-4 bg-[#0f1218] overflow-auto code-block text-xs leading-relaxed"><code class="text-[#92a4c9]"><span class="text-primary">import</span> <span class="text-white">{ useState }</span> <span class="text-primary">from</span> <span class="text-green-500">'react'</span>
+
+<span class="text-primary">export</span> <span class="text-primary">default</span> <span class="text-primary">function</span> <span class="text-white">LoginForm</span>() {
+  <span class="text-primary">const</span> [<span class="text-white">email</span>, <span class="text-white">setEmail</span>] = <span class="text-white">useState</span>(<span class="text-green-500">''</span>)
+
+  <span class="text-primary">return</span> (
+    &lt;<span class="text-primary">form</span> <span class="text-white">onSubmit</span>={<span class="text-white">handleSubmit</span>}&gt;
+      &lt;<span class="text-primary">input</span> 
+        <span class="text-white">type</span>=<span class="text-green-500">"email"</span> 
+        <span class="text-white">value</span>={<span class="text-white">email</span>}
+        <span class="text-white">onChange</span>={<span class="text-white">e</span> =&gt; <span class="text-white">setEmail</span>(<span class="text-white">e</span>.<span class="text-white">target</span>.<span class="text-white">value</span>)}
+      /&gt;
+      &lt;<span class="text-primary">button</span> <span class="text-white">type</span>=<span class="text-green-500">"submit"</span>&gt;Login&lt;/<span class="text-primary">button</span>&gt;
+    &lt;/<span class="text-primary">form</span>&gt;
+  )
+}</code></pre>
+</div>
+</div>
+
+<div class="mt-4 bg-amber-900/20 border border-amber-700/50 rounded-lg p-4">
+<p class="text-xs text-amber-400 flex items-center gap-2">
+<span class="material-symbols-outlined">info</span>
+<strong>Pro Tip:</strong> Enable Expert Mode to unlock full code editing with multi-file support, terminal access, and live testing.
+</p>
+</div>
+</div>
+</div>
+
+<!-- TAB 3: Refactoring Diffs -->
+<div id="diffs-tab" class="tab-content hidden flex-1 px-4 sm:px-8 py-8">
+<div class="max-w-6xl">
+<div class="mb-6">
+<h2 class="text-2xl font-bold text-white">Refactoring Diffs</h2>
+<p class="text-text-secondary mb-4">See exactly what Slop Scanner fixes. Click "Why?" to understand each change.</p>
+
+<div class="space-y-4">
+<!-- Diff 1 -->
+<div class="border border-border-dark rounded-lg overflow-hidden bg-card-dark">
+<div class="bg-[#1a1f2e] p-4 border-b border-border-dark flex items-center justify-between">
+<div>
+<p class="text-white font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-red-500">error</span> Security: Missing Input Validation
+</p>
+<p class="text-xs text-text-secondary mt-1">LoginForm.tsx</p>
+</div>
+<button class="text-primary hover:text-teal-300 text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">help</span> Why?
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 p-4">
+<div>
+<p class="text-xs text-text-secondary font-semibold mb-2">BEFORE (Vulnerable)</p>
+<div class="bg-[#0f1218] p-3 rounded border diff-remove code-block text-[11px] leading-relaxed text-[#92a4c9]">
+<code>&lt;input <span class="text-white">value={email}</span> <span class="text-white">onChange={...}</span> /&gt;</code>
+</div>
+</div>
+<div>
+<p class="text-xs text-text-secondary font-semibold mb-2">AFTER (Fixed)</p>
+<div class="bg-[#0f1218] p-3 rounded border diff-add code-block text-[11px] leading-relaxed text-[#92a4c9]">
+<code>&lt;input <span class="text-green-500">pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"</span> <span class="text-white">value={email}</span> <span class="text-white">onChange={...}</span> <span class="text-green-500">required</span> /&gt;</code>
+</div>
+</div>
+</div>
+<div class="bg-[#1a1f2e] p-4 border-t border-border-dark">
+<p class="text-[11px] text-text-secondary"><strong class="text-white">Explanation:</strong> Input validation prevents malicious data and XSS attacks. Always validate email format and mark required fields.</p>
+</div>
+</div>
+
+<!-- Diff 2 -->
+<div class="border border-border-dark rounded-lg overflow-hidden bg-card-dark">
+<div class="bg-[#1a1f2e] p-4 border-b border-border-dark flex items-center justify-between">
+<div>
+<p class="text-white font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500">warning</span> Performance: Unoptimized Re-renders
+</p>
+<p class="text-xs text-text-secondary mt-1">SocialAuth.tsx</p>
+</div>
+<button class="text-primary hover:text-teal-300 text-xs font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">help</span> Why?
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4 p-4">
+<div>
+<p class="text-xs text-text-secondary font-semibold mb-2">BEFORE</p>
+<div class="bg-[#0f1218] p-3 rounded border diff-remove code-block text-[11px] leading-relaxed text-[#92a4c9]">
+<code><span class="text-primary">function</span> <span class="text-white">SocialAuth</span>() { ... }</code>
+</div>
+</div>
+<div>
+<p class="text-xs text-text-secondary font-semibold mb-2">AFTER (Memoized)</p>
+<div class="bg-[#0f1218] p-3 rounded border diff-add code-block text-[11px] leading-relaxed text-[#92a4c9]">
+<code><span class="text-green-500">export default memo(SocialAuth)</span></code>
+</div>
+</div>
+</div>
+<div class="bg-[#1a1f2e] p-4 border-t border-border-dark">
+<p class="text-[11px] text-text-secondary"><strong class="text-white">Explanation:</strong> React.memo prevents unnecessary re-renders when props haven't changed, improving performance.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- TAB 4: Deploy -->
+<div id="deploy-tab" class="tab-content hidden flex-1 px-4 sm:px-8 py-8">
+<div class="max-w-4xl">
+<div class="mb-6">
+<h2 class="text-2xl font-bold text-white">Deploy Your App</h2>
+<p class="text-text-secondary">Choose your deployment platform. Your app will be live in seconds.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+<!-- Vercel Deployment -->
+<div class="border border-primary/50 rounded-xl p-6 bg-primary/5 hover:bg-primary/10 transition-all">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+<span class="text-xl font-black">▲</span>
+</div>
+<div>
+<p class="text-white font-semibold">Vercel</p>
+<p class="text-text-secondary text-sm">Next.js, React, static sites</p>
+</div>
+</div>
+<p class="text-text-secondary text-sm mb-4">Perfect for web apps. Instant deployment with CI/CD, automatic SSL, and global CDN.</p>
+<button class="w-full bg-primary hover:bg-teal-700 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span> Deploy to Vercel
+</button>
+<p class="text-[10px] text-text-secondary mt-2">Live URL: <span class="text-primary font-mono">your-app-ai.vercel.app</span></p>
+</div>
+
+<!-- Expo Deployment -->
+<div class="border border-primary/50 rounded-xl p-6 bg-primary/5 hover:bg-primary/10 transition-all">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center text-sm font-black">Exp</div>
+<div>
+<p class="text-white font-semibold">Expo Go</p>
+<p class="text-text-secondary text-sm">React Native, mobile apps</p>
+</div>
+</div>
+<p class="text-text-secondary text-sm mb-4">Build iOS and Android apps instantly. Test on any device with Expo Go app.</p>
+<button class="w-full bg-primary hover:bg-teal-700 text-white font-semibold py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span> Deploy to Expo
+</button>
+<p class="text-[10px] text-text-secondary mt-2">Test QR: <span class="text-primary font-mono">exp://build-ai-12345.exp.direct</span></p>
+</div>
+</div>
+
+<!-- Deployment Status -->
+<div class="border border-green-700/50 bg-green-900/20 rounded-xl p-6 mb-4">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-white">check</span>
+</div>
+<div class="flex-1">
+<p class="text-white font-semibold">Deployment Successful!</p>
+<p class="text-green-300 text-sm mt-1">Your app is now live at <a href="#" class="underline font-semibold hover:text-green-200">https://your-app-ai.vercel.app</a></p>
+<div class="flex gap-3 mt-4">
+<button class="text-sm font-semibold text-white bg-green-600 hover:bg-green-700 px-4 py-2 rounded transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">language</span> Visit Live App
+</button>
+<button class="text-sm font-semibold text-white bg-green-600/50 hover:bg-green-600 px-4 py-2 rounded transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">ios_share</span> Share Link
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Environment Setup -->
+<div class="bg-card-dark border border-border-dark rounded-xl p-6">
+<h3 class="text-white font-semibold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">settings</span> Environment Variables
+</h3>
+<div class="space-y-2 code-block text-[11px] text-[#92a4c9]">
+<div class="bg-[#0f1218] p-3 rounded border border-border-dark">
+<p class="text-text-secondary mb-1">example .env.local:</p>
+<code><span class="text-green-500">NEXT_PUBLIC_API_URL</span>=https://api.yourdomain.com
+<span class="text-green-500">DATABASE_URL</span>=postgres://user:password@db.com
+<span class="text-green-500">AUTH_SECRET</span>=your_secret_key</code>
+</div>
+</div>
+<p class="text-[11px] text-text-secondary mt-3">Vercel automatically encrypts these during deployment. Never commit secrets to Git!</p>
+</div>
+</div>
+</div>
+
+</main>
+
+<footer class="border-t border-border-dark py-8 bg-[#0F172A]">
+<div class="layout-container max-w-[1280px] mx-auto px-4 sm:px-8 text-center text-sm text-text-secondary">
+<p>© 2026 AppGenCanvas Inc. All rights reserved.</p>
+</div>
+</footer>
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const tabName = this.dataset.tab;
+      
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+      
+      // Remove active state
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('text-white', 'border-primary');
+        b.classList.add('text-text-secondary', 'border-transparent');
+      });
+      
+      // Show active tab
+      document.getElementById(tabName + '-tab').classList.remove('hidden');
+      this.classList.remove('text-text-secondary', 'border-transparent');
+      this.classList.add('text-white', 'border-primary');
+    });
+  });
+
+  // File upload
+  document.getElementById('uploadArea').addEventListener('click', () => {
+    document.getElementById('fileInput').click();
+  });
+
+  document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      alert(`Uploading ${file.name}... Slop Scanner will analyze it.`);
+      // Simulate upload + scan
+      setTimeout(() => {
+        alert('Scan complete! 1 critical issue, 1 warning found. Check the Refactoring Diffs tab.');
+      }, 1500);
+    }
+  });
+
+  // Expert Mode Toggle
+  document.getElementById('expertToggle').addEventListener('click', function() {
+    this.classList.toggle('border-primary');
+    this.classList.toggle('bg-primary/10');
+    alert('Expert Mode toggled! Advanced code editor, terminal, and settings now visible.');
+  });
+
+  // Deploy buttons
+  document.querySelectorAll('button').forEach(btn => {
+    if (btn.textContent.includes('Deploy to Vercel') || btn.textContent.includes('Deploy to Expo')) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const platform = this.textContent.includes('Vercel') ? 'Vercel' : 'Expo';
+        alert(`Deploying to ${platform}... Your app will be live shortly!`);
+      });
+    }
+  });
+
+  // Why? buttons for diffs
+  document.querySelectorAll('button').forEach(btn => {
+    if (btn.textContent.includes('Why?')) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const explanation = this.closest('.bg-\\[#1a1f2e\\]').nextElementSibling?.textContent ||'';
+        if (explanation) {
+          alert(explanation.trim().substring(0, 100) + '...\n\nRead the full explanation above!');
+        }
+      });
+    }
+  });
+</script>
+
+<!-- Back to Top Button -->
+<button id="backToTopBtn" class="fixed bottom-8 right-8 z-40 p-3 rounded-full bg-primary hover:bg-blue-700 text-white shadow-lg opacity-0 invisible transition-all duration-300" title="Back to top" style="transform: translateY(20px);">
+  <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<script>
+  // Back to Top Button functionality
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+      backToTopBtn.classList.remove('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(0)';
+    } else {
+      backToTopBtn.classList.add('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(20px)';
+    }
+  });
+  
+  backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+</script>
+
+</body></html>

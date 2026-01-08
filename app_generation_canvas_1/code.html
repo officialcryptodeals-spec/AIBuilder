@@ -76,14 +76,26 @@
 </div>
 <div class="flex items-center gap-4">
 <div class="flex gap-2">
+<a href="/prompt_optimizer_dashboard_1/code.html" class="flex items-center justify-center rounded-lg h-9 px-4 bg-[#232f48] hover:bg-[#2c3b59] text-white text-sm font-bold transition-colors border border-transparent hover:border-white/10" title="Optimize your prompt">
+<span class="material-symbols-outlined text-[18px] mr-2">lightbulb</span>
+<span>Optimize</span>
+</a>
+<a href="/testing_&_iteration_suite_1/code.html" class="flex items-center justify-center rounded-lg h-9 px-4 bg-[#232f48] hover:bg-[#2c3b59] text-white text-sm font-bold transition-colors border border-transparent hover:border-white/10" title="Run tests">
+<span class="material-symbols-outlined text-[18px] mr-2">bug_report</span>
+<span>Test</span>
+</a>
 <button class="flex items-center justify-center rounded-lg h-9 px-4 bg-[#232f48] hover:bg-[#2c3b59] text-white text-sm font-bold transition-colors border border-transparent hover:border-white/10">
 <span class="material-symbols-outlined text-[18px] mr-2">ios_share</span>
 <span>Share</span>
 </button>
-<button class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary hover:bg-blue-600 text-white text-sm font-bold shadow-lg shadow-blue-900/20 transition-colors">
+<a href="/code_refactor_&_deploy/code.html" class="flex items-center justify-center rounded-lg h-9 px-4 bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow-lg shadow-amber-900/20 transition-colors">
+<span class="material-symbols-outlined text-[18px] mr-2">tune</span>
+<span>Refactor & Deploy</span>
+</a>
+<a href="/generated_app_preview_(web)_1/code.html" class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary hover:bg-blue-600 text-white text-sm font-bold shadow-lg shadow-blue-900/20 transition-colors">
 <span class="material-symbols-outlined text-[18px] mr-2">rocket_launch</span>
-<span>Deploy</span>
-</button>
+<span>Preview</span>
+</a>
 </div>
 <div class="bg-center bg-no-repeat bg-cover rounded-full size-9 ring-2 ring-[#232f48]" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCZexLtY4cAxoa_xO9u4natK33pidYMz6QI4TPn7AxA64X-HtD-8aP20OgnwNbVP_hF7yhxaQDAYf_Dx9zg0jApgYQi-DKQtdqo5EkP-j4XcOZqsMiYpgisd0_ijdmHbHlf98YZjty7K9g3p2XmxpnmvmgazfFrUT4ECyjVNEWizOsKFJPYvoYXIA-j9hkhv5W13YFHWwo3yw8kNPE25PGB4cSwkRXhgqwzUbMLo8fjRZ9djSxRNUKTIoDYdMxX8DeraG_4wJEA4h9d");'></div>
 </div>
@@ -394,5 +406,168 @@
 </div>
 </aside>
 </div>
+
+<!-- Slop Scanner Panel (Bottom-Right) -->
+<div id="slopPanel" class="fixed bottom-4 right-4 w-96 bg-[#1e293b] border border-border-dark rounded-xl shadow-2xl z-50 flex flex-col max-h-96 transition-all duration-300">
+<div class="flex items-center justify-between p-4 border-b border-border-dark bg-[#151b26]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500">security</span>
+<span class="text-white font-semibold text-sm">Slop Scanner</span>
+</div>
+<button id="toggleSlop" class="text-[#5f749a] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-3">
+<div class="bg-red-900/20 border border-red-700/50 rounded-lg p-3">
+<div class="flex items-start gap-2 mb-2">
+<span class="material-symbols-outlined text-red-500 text-[18px] flex-shrink-0">error</span>
+<div>
+<p class="text-white text-xs font-semibold">Security Issue: Missing Input Validation</p>
+<p class="text-[#92a4c9] text-[10px] mt-1">LoginForm.tsx — line 42</p>
+</div>
+</div>
+<div class="text-[10px] text-[#92a4c9] mt-2 font-mono bg-[#0d121c] p-2 rounded border border-[#232f48]">
+&lt;input value={email} onChange={...} /&gt;
+</div>
+<button class="mt-2 text-[10px] text-amber-500 hover:text-amber-400 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lightbulb</span> Why is this an issue?
+</button>
+</div>
+
+<div class="bg-amber-900/20 border border-amber-700/50 rounded-lg p-3">
+<div class="flex items-start gap-2 mb-2">
+<span class="material-symbols-outlined text-amber-500 text-[18px] flex-shrink-0">warning</span>
+<div>
+<p class="text-white text-xs font-semibold">Performance: Unoptimized Re-renders</p>
+<p class="text-[#92a4c9] text-[10px] mt-1">SocialAuth.tsx — component not memoized</p>
+</div>
+</div>
+<button class="mt-2 text-[10px] text-amber-500 hover:text-amber-400 font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lightbulb</span> Why is this an issue?
+</button>
+</div>
+
+<div class="bg-green-900/20 border border-green-700/50 rounded-lg p-3">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-green-500 text-[18px] flex-shrink-0">check_circle</span>
+<div>
+<p class="text-white text-xs font-semibold">Best Practice: Proper Error Handling</p>
+<p class="text-[#92a4c9] text-[10px] mt-1">Auth endpoints wrapped in try-catch</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="border-t border-border-dark p-3 bg-[#151b26] flex items-center gap-2">
+<span class="text-[#5f749a] text-[10px] font-semibold">1 Critical • 1 Warning • 1 Pass</span>
+<button class="ml-auto bg-primary hover:bg-blue-600 text-white text-[10px] font-bold px-3 py-1.5 rounded transition-colors">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">auto_fix_high</span> Auto Refactor
+</span>
+</button>
+</div>
+</div>
+
+<!-- AI Debug Assistant Widget (Bottom-Left) -->
+<div id="debugAssistant" class="fixed bottom-4 left-4 w-80 bg-[#1e293b] border border-border-dark rounded-xl shadow-2xl z-50 flex flex-col max-h-96 transition-all duration-300">
+<div class="flex items-center justify-between p-4 border-b border-border-dark bg-[#151b26]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+<span class="text-white font-semibold text-sm">Debug Helper</span>
+</div>
+<button id="toggleDebug" class="text-[#5f749a] hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex-1 overflow-y-auto p-4 space-y-3">
+<div class="bg-[#0d121c] rounded-lg p-3 border border-[#232f48]">
+<p class="text-[#92a4c9] text-[11px] leading-relaxed">
+<strong class="text-white">AI Debug Assistant:</strong> "I noticed your LoginForm doesn't validate email format before submission. This could lead to invalid API calls. Would you like me to add regex validation?"
+</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary hover:bg-blue-600 text-white text-[10px] font-bold py-2 rounded transition-colors">
+Yes, Fix It
+</button>
+<button class="flex-1 bg-[#232f48] hover:bg-[#2c3b59] text-white text-[10px] font-bold py-2 rounded transition-colors">
+Explain More
+</button>
+</div>
+</div>
+<div class="text-[10px] text-[#5f749a]">
+<p><strong>Quick Tips:</strong></p>
+<ul class="list-disc list-inside mt-1 space-y-1">
+<li>Always validate user input server-side</li>
+<li>Use environment variables for API keys</li>
+<li>Test auth flows with mock data first</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-border-dark p-3 bg-[#151b26]">
+<input type="text" placeholder="Ask a question..." class="w-full h-8 bg-[#0d121c] border border-[#232f48] rounded px-2 text-white text-[10px] placeholder:text-[#5f749a] focus:outline-none focus:border-primary"/>
+</div>
+</div>
+
+<!-- Expert Mode Toggle (Top-Right) -->
+<button id="expertModeToggle" class="fixed top-6 right-6 z-40 flex items-center gap-2 bg-[#1e293b] border border-border-dark rounded-lg px-3 py-2 text-[11px] font-semibold text-[#92a4c9] hover:text-white hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">settings</span>
+Expert Mode
+</button>
+
+<!-- Educational Tooltips -->
+<div id="tooltips" style="display:none;">
+<div id="validationTooltip" class="fixed bg-[#1e293b] border border-primary rounded-lg p-3 shadow-xl z-50 max-w-xs text-[11px]">
+<p class="text-white font-semibold mb-1">Why Input Validation Matters</p>
+<p class="text-[#92a4c9] leading-relaxed">Validating user input prevents malicious data, SQL injection, and API errors. Always validate both client-side (UX) and server-side (security).</p>
+<a href="#" class="text-primary hover:text-blue-400 text-[10px] mt-2 inline-block font-semibold">Learn More →</a>
+</div>
+</div>
+
+<script>
+  // Toggle Slop Scanner
+  document.getElementById('toggleSlop').addEventListener('click', function() {
+    const panel = document.getElementById('slopPanel');
+    panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+  });
+
+  // Toggle Debug Assistant
+  document.getElementById('toggleDebug').addEventListener('click', function() {
+    const panel = document.getElementById('debugAssistant');
+    panel.style.display = panel.style.display === 'none' ? 'flex' : 'none';
+  });
+
+  // Toggle Expert Mode (simple demo)
+  document.getElementById('expertModeToggle').addEventListener('click', function() {
+    const btn = this;
+    btn.classList.toggle('bg-primary');
+    btn.classList.toggle('text-white');
+    alert('Expert Mode toggled! Advanced settings now visible.');
+  });
+
+  // Show tooltip on hover
+  const issueButtons = document.querySelectorAll('[id*="issue"] button, .bg-red-900 button, .bg-amber-900 button');
+  issueButtons.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      if (this.textContent.includes('Why is this an issue')) {
+        const tooltip = document.getElementById('validationTooltip');
+        tooltip.style.display = 'block';
+        tooltip.style.position = 'fixed';
+        tooltip.style.top = (e.clientY - 100) + 'px';
+        tooltip.style.left = (e.clientX - 150) + 'px';
+        setTimeout(() => { tooltip.style.display = 'none'; }, 5000);
+      }
+    });
+  });
+
+  // Auto-refactor simulation
+  document.querySelectorAll('#slopPanel button').forEach(btn => {
+    if (btn.textContent.includes('Auto Refactor')) {
+      btn.addEventListener('click', function() {
+        alert('Auto-refactoring... This would apply security fixes and show a before/after diff.');
+      });
+    }
+  });
+</script>
 
 </body></html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up - AppGenCanvas</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Noto+Sans:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0F766E","accent": "#F59E0B","accent-hover": "#D97706",
+                        "background-light": "#F8FAFC","background-dark": "#0F172A","card-dark": "#1E293B","border-dark": "#334155","text-secondary": "#94A3B8"},
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-white font-body overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<header class="sticky top-0 z-50 w-full border-b border-border-dark bg-[#0F172A]/80 backdrop-blur-md">
+<div class="layout-container flex h-full grow flex-col max-w-[1280px] mx-auto px-4 sm:px-8">
+<div class="flex items-center justify-between whitespace-nowrap py-4">
+<a href="/" class="flex items-center gap-3 text-slate-900 dark:text-white cursor-pointer select-none hover:opacity-80 transition-opacity">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">deployed_code</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-[-0.015em] text-primary">AppGenCanvas</h2>
+</a>
+<div>
+<p class="text-sm text-text-secondary">Already have an account? <a href="../sign_in/code.html" class="text-accent hover:text-accent-hover transition-colors font-semibold">Sign In</a></p>
+</div>
+</div>
+</div>
+</header>
+
+<main class="flex-1 flex items-center justify-center py-8 px-4">
+<div class="w-full max-w-md">
+<div class="flex flex-col gap-8">
+<div class="text-center">
+<h1 class="text-3xl font-bold text-white mb-2">Create Your Account</h1>
+<p class="text-text-secondary">Join thousands of vibe coders building AI apps</p>
+</div>
+
+<form class="flex flex-col gap-4" id="signupForm">
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white">Full Name</label>
+<input type="text" placeholder="Your full name" class="w-full h-10 px-3 rounded-lg bg-card-dark border border-border-dark text-white placeholder:text-slate-500 focus:outline-none focus:border-primary transition-colors" required/>
+</div>
+
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white">Email</label>
+<input type="email" placeholder="you@example.com" class="w-full h-10 px-3 rounded-lg bg-card-dark border border-border-dark text-white placeholder:text-slate-500 focus:outline-none focus:border-primary transition-colors" required/>
+</div>
+
+<div class="flex flex-col gap-2">
+<label class="text-sm font-semibold text-white">Password</label>
+<input type="password" placeholder="At least 8 characters" class="w-full h-10 px-3 rounded-lg bg-card-dark border border-border-dark text-white placeholder:text-slate-500 focus:outline-none focus:border-primary transition-colors" required/>
+</div>
+
+<div class="flex items-start gap-2">
+<input type="checkbox" id="terms" class="w-4 h-4 mt-1 rounded border-border-dark" required/>
+<label for="terms" class="text-sm text-text-secondary">I agree to the Terms of Service and Privacy Policy</label>
+</div>
+
+<button type="submit" class="w-full h-12 mt-4 bg-accent hover:bg-accent-hover text-white font-bold rounded-lg transition-colors shadow-lg">
+<span class="flex items-center justify-center gap-2">
+<span>Create Account</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</span>
+</button>
+</form>
+
+<div class="relative">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-border-dark"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-2 bg-background-dark text-text-secondary">Or continue with</span>
+</div>
+</div>
+
+<button class="w-full h-10 border border-border-dark rounded-lg hover:bg-card-dark transition-colors text-white font-medium flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">account_circle</span>
+<span>Google</span>
+</button>
+
+<button class="w-full h-10 border border-border-dark rounded-lg hover:bg-card-dark transition-colors text-white font-medium flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">github</span>
+<span>GitHub</span>
+</button>
+
+</div>
+</main>
+
+<footer class="border-t border-border-dark py-6 bg-background-dark">
+<div class="layout-container max-w-[1280px] mx-auto px-4 sm:px-8 text-center text-sm text-text-secondary">
+<p>© 2026 AppGenCanvas Inc. All rights reserved.</p>
+</div>
+</footer>
+</div>
+
+<script>
+  document.getElementById('signupForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // Simulate sign up; in production, call auth API
+    localStorage.setItem('user', JSON.stringify({
+      name: e.target[0].value,
+      email: e.target[1].value
+    }));
+    // Redirect to onboarding tour first
+    window.location.href = '/onboarding_tour/code.html';
+  });
+</script>
+
+<!-- Back to Top Button -->
+<button id="backToTopBtn" class="fixed bottom-8 right-8 z-40 p-3 rounded-full bg-primary hover:bg-blue-700 text-white shadow-lg opacity-0 invisible transition-all duration-300" title="Back to top" style="transform: translateY(20px);">
+  <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<script>
+  // Back to Top Button functionality
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+      backToTopBtn.classList.remove('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(0)';
+    } else {
+      backToTopBtn.classList.add('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(20px)';
+    }
+  });
+  
+  backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+</script>
+
+</body></html>

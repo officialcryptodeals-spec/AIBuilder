@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Team Collaboration - AppGenCanvas</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;family=Noto+Sans:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0F766E","accent": "#F59E0B","accent-hover": "#D97706",
+                        "background-light": "#F8FAFC","background-dark": "#0F172A","card-dark": "#1E293B","border-dark": "#334155","text-secondary": "#94A3B8"},
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-dark text-white font-body">
+<div class="flex min-h-screen w-full flex-col">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 border-b border-border-dark bg-[#0F172A]/80 backdrop-blur-md">
+<div class="layout-container max-w-[1280px] mx-auto px-4 sm:px-8 flex items-center justify-between py-4">
+<a href="../project_dashboard/code.html" class="flex items-center gap-3 text-white cursor-pointer select-none hover:opacity-80 transition-opacity">
+<div class="size-8 text-primary">
+<span class="material-symbols-outlined text-3xl">groups</span>
+</div>
+<h2 class="text-xl font-bold text-primary">Team Collaboration</h2>
+</a>
+</div>
+</header>
+
+<main class="flex-1 px-4 sm:px-8 py-12">
+<div class="layout-container max-w-[1280px] mx-auto">
+
+<div class="mb-8">
+<h1 class="text-3xl font-bold text-white mb-2">Team Management</h1>
+<p class="text-text-secondary">Invite team members, manage permissions, and collaborate in real-time.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+<!-- Left: Team Members -->
+<div class="lg:col-span-2 space-y-6">
+
+<!-- Current Team -->
+<div class="border border-border-dark rounded-xl bg-card-dark p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-white font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined">people</span> Team Members (2/5)
+</h3>
+<p class="text-xs text-text-secondary">Pro Plan</p>
+</div>
+
+<div class="space-y-3">
+<!-- Member 1 -->
+<div class="flex items-center justify-between p-4 bg-[#1a1f2e] rounded-lg border border-border-dark hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+<div>
+<p class="text-white font-semibold text-sm">You (Owner)</p>
+<p class="text-text-secondary text-xs">Full admin access</p>
+</div>
+</div>
+<span class="bg-primary/20 text-primary text-xs font-bold px-2 py-1 rounded">Owner</span>
+</div>
+
+<!-- Member 2 -->
+<div class="flex items-center justify-between p-4 bg-[#1a1f2e] rounded-lg border border-border-dark hover:border-primary/50 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_circle</span>
+</div>
+<div>
+<p class="text-white font-semibold text-sm">Sarah Chen</p>
+<p class="text-text-secondary text-xs">sarah@company.com</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<select class="text-xs bg-border-dark text-white px-2 py-1 rounded rounded border-0">
+<option>Editor</option>
+<option>Viewer</option>
+<option>Admin</option>
+</select>
+<button class="text-text-secondary hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+</div>
+
+<!-- Invite New Member -->
+<div class="p-4 bg-primary/10 border border-primary/30 rounded-lg">
+<h4 class="text-white font-semibold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined">person_add</span> Invite Team Member
+</h4>
+<div class="flex gap-2">
+<input type="email" placeholder="colleague@company.com" class="flex-1 h-9 px-3 rounded bg-[#0F172A] border border-border-dark text-white placeholder:text-text-secondary focus:outline-none focus:border-primary"/>
+<button class="bg-primary hover:bg-teal-700 text-white font-bold px-4 rounded transition-colors">
+Send Invite
+</button>
+</div>
+<p class="text-[11px] text-text-secondary mt-2">They'll be able to access all shared projects immediately</p>
+</div>
+
+</div>
+
+<!-- Shared Projects -->
+<div class="border border-border-dark rounded-xl bg-card-dark p-6">
+<h3 class="text-white font-semibold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined">folder_shared</span> Shared Projects
+</h3>
+
+<div class="space-y-2">
+<div class="p-3 bg-[#1a1f2e] rounded-lg border border-border-dark hover:border-primary/50 transition-colors cursor-pointer">
+<p class="text-white font-semibold text-sm">E-Commerce Dashboard</p>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 bg-primary rounded-full border border-background-dark"></div>
+<div class="w-6 h-6 bg-amber-600 rounded-full border border-background-dark"></div>
+</div>
+<p class="text-text-secondary text-xs">2 collaborators</p>
+</div>
+</div>
+
+<div class="p-3 bg-[#1a1f2e] rounded-lg border border-border-dark hover:border-primary/50 transition-colors cursor-pointer">
+<p class="text-white font-semibold text-sm">SaaS Landing Page</p>
+<div class="flex items-center gap-2 mt-1">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 bg-primary rounded-full border border-background-dark"></div>
+</div>
+<p class="text-text-secondary text-xs">1 collaborator</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Permissions & Audit Logs -->
+<div class="border border-border-dark rounded-xl bg-card-dark p-6">
+<h3 class="text-white font-semibold mb-4">Activity & Audit Logs</h3>
+<div class="space-y-2 max-h-48 overflow-y-auto">
+<div class="flex items-start justify-between p-2 border-b border-border-dark">
+<div>
+<p class="text-white text-xs"><strong>Sarah Chen</strong> edited LoginForm.tsx</p>
+<p class="text-[10px] text-text-secondary">2 hours ago</p>
+</div>
+<span class="text-[10px] text-amber-500">Edited</span>
+</div>
+<div class="flex items-start justify-between p-2 border-b border-border-dark">
+<div>
+<p class="text-white text-xs"><strong>You</strong> deployed to Vercel</p>
+<p class="text-[10px] text-text-secondary">4 hours ago</p>
+</div>
+<span class="text-[10px] text-green-500">Deployed</span>
+</div>
+<div class="flex items-start justify-between p-2 border-b border-border-dark">
+<div>
+<p class="text-white text-xs"><strong>You</strong> invited Sarah Chen</p>
+<p class="text-[10px] text-text-secondary">1 day ago</p>
+</div>
+<span class="text-[10px] text-primary">Invited</span>
+</div>
+<div class="flex items-start justify-between p-2">
+<div>
+<p class="text-white text-xs"><strong>You</strong> created project</p>
+<p class="text-[10px] text-text-secondary">1 week ago</p>
+</div>
+<span class="text-[10px] text-primary">Created</span>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- Right: Plan Info -->
+<div class="space-y-6">
+
+<!-- Current Plan -->
+<div class="border border-primary/50 bg-primary/10 rounded-xl p-6">
+<h3 class="text-white font-semibold mb-4">Your Plan</h3>
+<div class="space-y-3 mb-6">
+<div>
+<p class="text-text-secondary text-xs uppercase font-bold">Plan Type</p>
+<p class="text-white font-semibold text-lg">Pro</p>
+<p class="text-text-secondary text-xs">$29/month</p>
+</div>
+<div class="h-px bg-border-dark"></div>
+<div>
+<p class="text-text-secondary text-xs uppercase font-bold mb-2">Included Features</p>
+<ul class="space-y-1 text-sm text-text-secondary">
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-[16px]">check</span> Up to 5 team seats</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-[16px]">check</span> Full auto-refactor</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-[16px]">check</span> Unlimited projects</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-[16px]">check</span> Advanced debugging</li>
+<li class="flex items-center gap-2"><span class="material-symbols-outlined text-green-500 text-[16px]">check</span> Marketplace selling</li>
+</ul>
+</div>
+</div>
+</div>
+
+<!-- Invite More -->
+<div class="border border-border-dark rounded-xl bg-card-dark p-6">
+<h3 class="text-white font-semibold mb-3">Remaining Seats</h3>
+<div class="flex items-baseline gap-2 mb-4">
+<p class="text-3xl font-bold text-primary">3</p>
+<p class="text-text-secondary">of 5 available</p>
+</div>
+<button class="w-full bg-border-dark hover:bg-[#3a4a5f] text-white font-semibold py-2 rounded-lg transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">person_add</span> Invite More
+</button>
+</div>
+
+<!-- Upgrade CTA -->
+<div class="border border-accent/50 bg-accent/10 rounded-xl p-6">
+<h3 class="text-white font-semibold mb-2">Need Enterprise Features?</h3>
+<p class="text-text-secondary text-sm mb-4">SSO, private hosting, and compliance audits available on Enterprise plan.</p>
+<button class="w-full bg-accent hover:bg-accent-hover text-white font-semibold py-2 rounded-lg transition-colors">
+Contact Sales
+</button>
+</div>
+
+<!-- Permissions Guide -->
+<div class="border border-border-dark rounded-xl bg-card-dark p-6">
+<h3 class="text-white font-semibold mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined">info</span> Role Permissions
+</h3>
+<div class="space-y-2 text-xs text-text-secondary">
+<div>
+<p class="text-white font-semibold">Owner</p>
+<p>Full access, manage team, billing</p>
+</div>
+<div class="pt-2 border-t border-border-dark">
+<p class="text-white font-semibold">Admin</p>
+<p>Create projects, manage team invites</p>
+</div>
+<div class="pt-2 border-t border-border-dark">
+<p class="text-white font-semibold">Editor</p>
+<p>Edit projects, comment, can't delete</p>
+</div>
+<div class="pt-2 border-t border-border-dark">
+<p class="text-white font-semibold">Viewer</p>
+<p>View-only, no editing permissions</p>
+</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</main>
+
+<footer class="border-t border-border-dark py-8 bg-[#0F172A]">
+<div class="layout-container max-w-[1280px] mx-auto px-4 sm:px-8 text-center text-sm text-text-secondary">
+<p>© 2026 AppGenCanvas Inc. All rights reserved.</p>
+</div>
+</footer>
+</div>
+
+<!-- Back to Top Button -->
+<button id="backToTopBtn" class="fixed bottom-8 right-8 z-40 p-3 rounded-full bg-primary hover:bg-blue-700 text-white shadow-lg opacity-0 invisible transition-all duration-300" title="Back to top" style="transform: translateY(20px);">
+  <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<script>
+  // Back to Top Button functionality
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+      backToTopBtn.classList.remove('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(0)';
+    } else {
+      backToTopBtn.classList.add('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(20px)';
+    }
+  });
+  
+  backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+</script>
+
+</body></html>

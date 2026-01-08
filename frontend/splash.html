@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AppGenCanvas - Loading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 50%, #0F766E 100%);
+            overflow: hidden;
+            font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .splash-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            z-index: 1000;
+        }
+
+        /* Logo Container */
+        .logo-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        /* Animated background circles */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            border: 2px solid #0d9488;
+        }
+
+        .circle-1 {
+            width: 250px;
+            height: 250px;
+            animation: rotate 20s linear infinite;
+        }
+
+        .circle-2 {
+            width: 350px;
+            height: 350px;
+            animation: rotate 30s linear infinite reverse;
+        }
+
+        .circle-3 {
+            width: 150px;
+            height: 150px;
+            animation: rotate 15s linear infinite;
+            border-color: #135bec;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Logo Image */
+        .logo-image {
+            position: relative;
+            z-index: 10;
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(13, 148, 136, 0.3));
+            animation: logoFloat 3s ease-in-out infinite, logoGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% {
+                transform: translateY(0px) scale(1);
+            }
+            50% {
+                transform: translateY(-20px) scale(1.05);
+            }
+        }
+
+        @keyframes logoGlow {
+            0%, 100% {
+                filter: drop-shadow(0 10px 30px rgba(13, 148, 136, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 15px 40px rgba(19, 91, 236, 0.5));
+            }
+        }
+
+        /* Text Container */
+        .text-container {
+            text-align: center;
+            margin-top: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .app-name {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0d9488 0%, #135bec 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: #94A3B8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 500;
+            margin-bottom: 30px;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading indicator */
+        .loading-bar {
+            width: 100px;
+            height: 3px;
+            background: rgba(13, 148, 136, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            animation: slideInUp 0.8s ease-out 0.4s both;
+        }
+
+        .loading-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #0d9488, #135bec, transparent);
+            animation: slideBar 2s ease-in-out infinite;
+        }
+
+        @keyframes slideBar {
+            0% {
+                transform: translateX(-100%);
+            }
+            50% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Particles background */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #0d9488 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Fade out animation */
+        .fade-out {
+            animation: fadeOut 1s ease-out forwards;
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                display: none;
+            }
+        }
+
+        /* Success state */
+        .success-checkmark {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+        .success-checkmark.show {
+            display: flex;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .checkmark-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0d9488 0%, #135bec 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 50px rgba(13, 148, 136, 0.4);
+        }
+
+        .checkmark-icon {
+            font-size: 90px;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-name {
+                font-size: 24px;
+            }
+
+            .logo-image {
+                width: 120px;
+                height: 120px;
+            }
+
+            .logo-wrapper {
+                width: 150px;
+                height: 150px;
+            }
+
+            .circle-1 {
+                width: 180px;
+                height: 180px;
+            }
+
+            .circle-2 {
+                width: 280px;
+                height: 280px;
+            }
+
+            .circle-3 {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-container" id="splashContainer">
+        <div class="logo-wrapper">
+            <div class="circle circle-1"></div>
+            <div class="circle circle-2"></div>
+            <div class="circle circle-3"></div>
+            <img src="./Logo/logo.png" alt="AppGenCanvas Logo" class="logo-image" id="logoImage">
+            <div class="success-checkmark" id="successCheckmark">
+                <div class="checkmark-circle">
+                    <div class="checkmark-icon">✓</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-container">
+            <div class="app-name">AppGenCanvas</div>
+            <div class="tagline">Vibe Coding Engine 2.0</div>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <script>
+        // Generate random particles for background
+        function generateParticles() {
+            const container = document.querySelector('body');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float ${3 + Math.random() * 4}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Add float animation for particles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0px) translateX(0px);
+                    opacity: 0.5;
+                }
+                50% {
+                    transform: translateY(-30px) translateX(20px);
+                    opacity: 0.1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        generateParticles();
+
+        // Splash screen duration
+        const splashDuration = 4000; // 4 seconds
+
+        // Show success animation at 3.5 seconds
+        setTimeout(() => {
+            document.getElementById('logoImage').style.opacity = '0';
+            document.getElementById('successCheckmark').classList.add('show');
+        }, 3500);
+
+        // Redirect after splash completes
+        setTimeout(() => {
+            document.getElementById('splashContainer').classList.add('fade-out');
+            setTimeout(() => {
+                window.location.href = './welcome_&_onboarding_2/code.html';
+            }, 500);
+        }, splashDuration);
+
+        // Allow skip on click
+        document.body.addEventListener('click', () => {
+            if (!document.getElementById('splashContainer').classList.contains('fade-out')) {
+                document.getElementById('splashContainer').classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = './welcome_&_onboarding_2/code.html';
+                }, 500);
+            }
+        });
+
+        // Allow skip on keyboard (any key)
+        document.addEventListener('keydown', () => {
+            if (!document.getElementById('splashContainer').classList.contains('fade-out')) {
+                document.getElementById('splashContainer').classList.add('fade-out');
+                setTimeout(() => {
+                    window.location.href = './welcome_&_onboarding_2/code.html';
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

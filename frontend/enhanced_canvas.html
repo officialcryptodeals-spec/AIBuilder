@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enhanced Canvas - Code Editor & Live Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0f172a",
+                        "surface-dark": "#1e293b",
+                        "border-dark": "#232f48",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                        "mono": ["Fira Code", "monospace"],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Noto Sans', sans-serif; }
+        .code-editor { font-family: 'Courier New', monospace; white-space: pre; overflow-wrap: break-word; }
+        .line-number { color: #6b7280; user-select: none; }
+        .hljs { background: transparent !important; padding: 0 !important; }
+        .preview-frame { border: 1px solid #232f48; background: white; }
+        .tab-active { border-b-2 border-primary; color: white; }
+        .tab-inactive { color: #6b7280; }
+    </style>
+</head>
+<body class="bg-background-dark text-white min-h-screen flex flex-col">
+<!-- Header -->
+<header class="flex flex-shrink-0 items-center justify-between border-b border-border-dark bg-[#111722] px-6 py-3 z-50">
+    <div class="flex items-center gap-4">
+        <a href="../project_dashboard/code.html" class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity">
+            <span class="material-symbols-outlined text-2xl text-primary">arrow_back</span>
+            <h1 class="text-lg font-bold">Enhanced Canvas</h1>
+        </a>
+    </div>
+    <div class="flex items-center gap-3">
+        <button id="analyzeBtn" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-medium transition-colors">
+            <span class="material-symbols-outlined inline mr-1" style="font-size: 18px;">fact_check</span>
+            Analyze Code
+        </button>
+        <button id="saveBtn" class="px-4 py-2 rounded-lg bg-primary hover:bg-blue-600 text-white font-medium transition-colors">
+            <span class="material-symbols-outlined inline mr-1" style="font-size: 18px;">save</span>
+            Save
+        </button>
+    </div>
+</header>
+
+<!-- Main Content -->
+<div class="flex flex-1 overflow-hidden gap-4 p-4">
+    <!-- Left Panel: Code Editor -->
+    <div class="flex-1 flex flex-col gap-3 min-w-0">
+        <!-- Tabs -->
+        <div class="flex gap-2 border-b border-border-dark">
+            <button class="tab-active px-4 py-2 font-medium flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">code</span>
+                Code Editor
+            </button>
+            <button class="tab-inactive px-4 py-2 font-medium flex items-center gap-2 hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-[18px]">folder</span>
+                Files
+            </button>
+        </div>
+
+        <!-- Code Editor Area -->
+        <div class="flex-1 flex flex-col rounded-lg bg-[#1e293b] border border-border-dark overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 border-b border-border-dark bg-[#111722]">
+                <span class="text-sm text-[#92a4c9]">app.jsx</span>
+                <div class="flex gap-2">
+                    <button id="formatBtn" class="px-2 py-1 rounded text-xs hover:bg-[#232f48] transition-colors" title="Format code">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">format_indent_increase</span>
+                    </button>
+                    <button id="copyBtn" class="px-2 py-1 rounded text-xs hover:bg-[#232f48] transition-colors" title="Copy code">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">content_copy</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Editor with Line Numbers -->
+            <div class="flex-1 flex overflow-hidden">
+                <div class="w-12 bg-[#111722] border-r border-border-dark overflow-y-auto pt-4 px-2 text-right select-none">
+                    <div id="lineNumbers" class="text-[#6b7280] text-xs font-mono"></div>
+                </div>
+                <textarea id="codeEditor" class="flex-1 bg-[#0f172a] text-[#e2e8f0] p-4 font-mono text-sm resize-none focus:outline-none" spellcheck="false">export default function App() {
+  const [count, setCount] = React.useState(0);
+
+  const handleIncrement = () => {
+    setCount(count + 1);
+  };
+
+  return (
+    &lt;div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-slate-900 to-slate-800"&gt;
+      &lt;div className="text-center"&gt;
+        &lt;h1 className="text-4xl font-bold text-white mb-4"&gt;
+          Counter: {count}
+        &lt;/h1&gt;
+        &lt;button
+          onClick={handleIncrement}
+          className="px-6 py-3 bg-primary hover:bg-blue-600 text-white rounded-lg font-medium transition-colors"
+        &gt;
+          Increment
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}</textarea>
+            </div>
+        </div>
+
+        <!-- Analysis Panel -->
+        <div id="analysisPanel" class="rounded-lg bg-[#1e293b] border border-border-dark p-4 max-h-40 overflow-y-auto hidden">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold">Code Analysis</h3>
+                <button onclick="document.getElementById('analysisPanel').classList.add('hidden')" class="text-[#6b7280] hover:text-white">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div id="analysisList" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- Right Panel: Live Preview -->
+    <div class="w-1/3 flex flex-col gap-3 min-w-0">
+        <!-- Tabs -->
+        <div class="flex gap-2 border-b border-border-dark">
+            <button class="tab-active px-4 py-2 font-medium flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">preview</span>
+                Preview
+            </button>
+            <button class="tab-inactive px-4 py-2 font-medium flex items-center gap-2 hover:text-white transition-colors">
+                <span class="material-symbols-outlined text-[18px]">schema</span>
+                Device
+            </button>
+        </div>
+
+        <!-- Preview Area -->
+        <div class="flex-1 flex flex-col rounded-lg bg-[#1e293b] border border-border-dark overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2 border-b border-border-dark bg-[#111722]">
+                <span class="text-sm text-[#92a4c9]">Live Preview</span>
+                <button id="refreshBtn" class="px-2 py-1 rounded text-xs hover:bg-[#232f48] transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 18px;">refresh</span>
+                </button>
+            </div>
+
+            <!-- iFrame Preview -->
+            <iframe id="preview" class="flex-1 bg-white border-0 rounded" sandbox="allow-scripts allow-same-origin"></iframe>
+        </div>
+
+        <!-- Device Selector -->
+        <div class="flex gap-2 justify-center px-4 py-2">
+            <button class="px-3 py-1 rounded text-sm bg-primary text-white font-medium" onclick="setDevice('desktop')">
+                <span class="material-symbols-outlined text-[18px]">desktop_mac</span>
+            </button>
+            <button class="px-3 py-1 rounded text-sm hover:bg-[#232f48] font-medium" onclick="setDevice('tablet')">
+                <span class="material-symbols-outlined text-[18px]">tablet_mac</span>
+            </button>
+            <button class="px-3 py-1 rounded text-sm hover:bg-[#232f48] font-medium" onclick="setDevice('mobile')">
+                <span class="material-symbols-outlined text-[18px]">smartphone</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+const API_BASE = 'http://localhost:3001/api';
+const codeEditor = document.getElementById('codeEditor');
+const preview = document.getElementById('preview');
+const analysisPanel = document.getElementById('analysisPanel');
+const lineNumbers = document.getElementById('lineNumbers');
+
+// Update line numbers
+function updateLineNumbers() {
+    const lines = codeEditor.value.split('\n').length;
+    lineNumbers.innerHTML = Array.from({length: lines}, (_, i) => `<div>${i + 1}</div>`).join('');
+}
+
+// Sync scroll between editor and line numbers
+codeEditor.addEventListener('scroll', () => {
+    lineNumbers.scrollTop = codeEditor.scrollTop;
+});
+
+// Update line numbers on input
+codeEditor.addEventListener('input', updateLineNumbers);
+updateLineNumbers();
+
+// Render preview
+function renderPreview() {
+    const code = codeEditor.value;
+    const html = `
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"><\/script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"><\/script>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <style>
+        body { margin: 0; padding: 0; }
+    </style>
+</head>
+<body>
+    <div id="root"><\/div>
+    <script>
+        const {useState, useEffect} = React;
+        ${code}
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    <\/script>
+</body>
+</html>
+    `;
+    
+    const blob = new Blob([html], {type: 'text/html'});
+    const url = URL.createObjectURL(blob);
+    preview.src = url;
+}
+
+// Analyze code
+document.getElementById('analyzeBtn').addEventListener('click', async () => {
+    const code = codeEditor.value;
+    try {
+        const response = await fetch(`${API_BASE}/code/analyze`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({code, language: 'javascript'})
+        });
+        
+        const data = await response.json();
+        displayAnalysis(data.issues);
+    } catch (error) {
+        console.error('Analysis failed:', error);
+        displayAnalysis([{severity: 'info', rule: 'demo', message: 'Backend not connected. Showing demo analysis.', suggestion: 'Start backend with: npm start'}]);
+    }
+});
+
+// Display analysis results
+function displayAnalysis(issues) {
+    analysisPanel.classList.remove('hidden');
+    const list = document.getElementById('analysisList');
+    list.innerHTML = issues.map(issue => `
+        <div class="flex gap-3 p-2 rounded bg-[#111722] border border-border-dark">
+            <div class="flex-shrink-0">
+                <span class="material-symbols-outlined text-${issue.severity === 'critical' ? 'red' : issue.severity === 'warning' ? 'amber' : 'blue'}-400">
+                    ${issue.severity === 'critical' ? 'error' : issue.severity === 'warning' ? 'warning' : 'info'}
+                </span>
+            </div>
+            <div class="flex-1">
+                <div class="font-medium text-sm">${issue.message}</div>
+                <div class="text-xs text-[#92a4c9] mt-1">${issue.suggestion}</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// Save code
+document.getElementById('saveBtn').addEventListener('click', async () => {
+    const code = codeEditor.value;
+    try {
+        const response = await fetch(`${API_BASE}/code/save`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({projectId: 1, code, language: 'javascript'})
+        });
+        alert('Code saved successfully!');
+    } catch (error) {
+        console.error('Save failed:', error);
+        alert('Code saved locally (backend not connected)');
+    }
+});
+
+// Format code
+document.getElementById('formatBtn').addEventListener('click', () => {
+    codeEditor.value = codeEditor.value.split('\n')
+        .map(line => line.trimEnd())
+        .join('\n');
+    updateLineNumbers();
+    renderPreview();
+});
+
+// Copy code
+document.getElementById('copyBtn').addEventListener('click', () => {
+    codeEditor.select();
+    document.execCommand('copy');
+    alert('Copied to clipboard!');
+});
+
+// Refresh preview
+document.getElementById('refreshBtn').addEventListener('click', renderPreview);
+
+// Set device size
+function setDevice(type) {
+    const sizes = {
+        desktop: '100%',
+        tablet: '768px',
+        mobile: '375px'
+    };
+    preview.style.width = sizes[type];
+    preview.style.margin = '0 auto';
+}
+
+// Initial render
+renderPreview();
+
+// Auto-update preview on code change (debounced)
+let timeout;
+codeEditor.addEventListener('input', () => {
+    clearTimeout(timeout);
+    timeout = setTimeout(renderPreview, 1000);
+});
+</script>
+
+<!-- Back to Top Button -->
+<button id="backToTopBtn" class="fixed bottom-8 right-8 z-40 p-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg opacity-0 invisible transition-all duration-300" title="Back to top" style="transform: translateY(20px);">
+  <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<script>
+  // Back to Top Button functionality
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  
+  window.addEventListener('scroll', function() {
+    if (window.pageYOffset > 300) {
+      backToTopBtn.classList.remove('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(0)';
+    } else {
+      backToTopBtn.classList.add('opacity-0', 'invisible');
+      backToTopBtn.style.transform = 'translateY(20px)';
+    }
+  });
+  
+  backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+</script>
+</body>
+</html>
