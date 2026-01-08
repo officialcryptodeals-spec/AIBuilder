@@ -234,6 +234,7 @@ DB_PASSWORD=secure-password
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=aibuilder
+DB_SSL=true
 
 # JWT (CRITICAL - Generate strong secrets)
 JWT_SECRET=$(openssl rand -base64 32)

@@ -6,13 +6,6 @@
 require('dotenv').config();
 
 const REQUIRED_ENV_VARS = {
-  // Database
-  DB_USER: 'Database user',
-  DB_PASSWORD: 'Database password',
-  DB_HOST: 'Database host',
-  DB_PORT: 'Database port',
-  DB_NAME: 'Database name',
-  
   // JWT Secrets (Critical for security)
   JWT_SECRET: 'JWT access token secret (minimum 32 characters)',
   JWT_REFRESH_SECRET: 'JWT refresh token secret (minimum 32 characters)',
@@ -23,6 +16,15 @@ const REQUIRED_ENV_VARS = {
 };
 
 const OPTIONAL_ENV_VARS = {
+  // Database (Supabase/PostgreSQL)
+  DATABASE_URL: 'Full database connection string (e.g. postgres://...)',
+  DB_USER: 'Database user (if not using DATABASE_URL)',
+  DB_PASSWORD: 'Database password (if not using DATABASE_URL)',
+  DB_HOST: 'Database host (if not using DATABASE_URL)',
+  DB_PORT: 'Database port (if not using DATABASE_URL)',
+  DB_NAME: 'Database name (if not using DATABASE_URL)',
+  DB_SSL: 'Enable SSL for database connection (true/false)',
+
   // Redis (for scaling)
   REDIS_URL: 'Redis connection URL for caching and session storage',
   
@@ -55,7 +57,7 @@ function validateEnvironment() {
   const nodeEnv = process.env.NODE_ENV || 'development';
   const isProduction = nodeEnv === 'production';
   
-  // Check required variables
+  // Check standard required variables
   for (const [varName, description] of Object.entries(REQUIRED_ENV_VARS)) {
     const value = process.env[varName];
     
@@ -63,6 +65,16 @@ function validateEnvironment() {
       errors.push(`❌ ${varName}: ${description} is required`);
     } else if (varName.includes('SECRET') && value.length < 32) {
       errors.push(`❌ ${varName}: Must be at least 32 characters long`);
+    }
+  }
+
+  // Check Database Configuration (Either DATABASE_URL or individual fields)
+  if (!process.env.DATABASE_URL) {
+    const requiredDbVars = ['DB_USER', 'DB_PASSWORD', 'DB_HOST', 'DB_PORT', 'DB_NAME'];
+    const missingDbVars = requiredDbVars.filter(v => !process.env[v]);
+    
+    if (missingDbVars.length > 0) {
+      errors.push(`❌ Database Configuration: Either DATABASE_URL or individual DB vars (${missingDbVars.join(', ')}) must be set`);
     }
   }
   
@@ -101,15 +113,23 @@ function validateEnvironment() {
 
 // Get configuration object
 function getConfig() {
+  const dbConfig = process.env.DATABASE_URL 
+    ? { connectionString: process.env.DATABASE_URL }
+    : {
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        host: process.env.DB_HOST,
+        port: parseInt(process.env.DB_PORT) || 5432,
+        database: process.env.DB_NAME
+      };
+
+  // Auto-configure SSL for Supabase or if explicitly enabled
+  const isSupabase = process.env.DATABASE_URL && process.env.DATABASE_URL.includes('supabase');
+  dbConfig.ssl = (process.env.DB_SSL === 'true' || isSupabase) ? { rejectUnauthorized: false } : false;
+
   return {
     // Database
-    db: {
-      user: process.env.DB_USER,
-      password: process.env.DB_PASSWORD,
-      host: process.env.DB_HOST,
-      port: parseInt(process.env.DB_PORT) || 5432,
-      database: process.env.DB_NAME
-    },
+    db: dbConfig,
     
     // JWT
     jwt: {
@@ -198,4 +218,3 @@ if (require.main === module) {
   console.log('\n📋 Current Configuration:\n');
   console.log(JSON.stringify(result.config, null, 2));
 }
-

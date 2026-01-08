@@ -70,11 +70,15 @@ cp .env.example .env
 Edit `.env`:
 ```env
 # Database
+# Option 1: Standard PostgreSQL
 DB_USER=postgres
 DB_PASSWORD=your_password
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=aibuilder
+
+# Option 2: Supabase / Cloud Provider
+# DATABASE_URL=postgres://user:pass@host:5432/db
 
 # JWT (IMPORTANT: Change these in production!)
 JWT_SECRET=your-super-secret-jwt-key-min-32-characters

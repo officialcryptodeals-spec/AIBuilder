@@ -15,11 +15,6 @@ const config = getConfig();
 
 // Database configuration with production-ready settings
 const poolConfig = {
-  user: config.db.user,
-  password: config.db.password,
-  host: config.db.host,
-  port: config.db.port,
-  database: config.db.database,
   
   // Connection pool settings
   max: parseInt(process.env.DB_POOL_MAX) || 20, // Maximum number of clients
@@ -33,6 +28,21 @@ const poolConfig = {
   // Enable prepared statements for security
   prepare: true
 };
+
+// Apply connection settings (Connection String vs Individual Fields)
+if (config.db.connectionString) {
+  poolConfig.connectionString = config.db.connectionString;
+} else {
+  poolConfig.user = config.db.user;
+  poolConfig.password = config.db.password;
+  poolConfig.host = config.db.host;
+  poolConfig.port = config.db.port;
+  poolConfig.database = config.db.database;
+}
+
+if (config.db.ssl) {
+  poolConfig.ssl = config.db.ssl;
+}
 
 // Create connection pool
 const pool = new Pool(poolConfig);
@@ -206,8 +216,8 @@ async function healthCheck() {
  */
 async function initialize(maxRetries = MAX_RETRIES) {
   logger.info('Initializing database connection...', {
-    host: config.db.host,
-    database: config.db.database
+    host: config.db.host || 'via connection string',
+    database: config.db.database || 'via connection string'
   });
   
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
@@ -313,4 +323,3 @@ module.exports = {
   // Expose config for reference
   config: poolConfig
 };
-
