@@ -377,7 +377,7 @@ Response:
 ```json
 {
   "status": "ok",
-  "timestamp": "2024-01-01T00:00:00.000Z",
+  "timestamp": "2026-01-01T00:00:00.000Z",
   "version": "2.0.0"
 }
 ```
@@ -460,4 +460,3 @@ MIT
 3. Commit changes
 4. Push to the branch
 5. Open a Pull Request
-

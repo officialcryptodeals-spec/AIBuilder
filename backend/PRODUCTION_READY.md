@@ -145,7 +145,7 @@ async function gracefulShutdown(signal) {
 # Health check response
 {
   "status": "ok",
-  "timestamp": "2024-01-01T00:00:00.000Z",
+  "timestamp": "2026-01-01T00:00:00.000Z",
   "version": "2.0.0",
   "uptime": 3600,
   "redis": true
@@ -366,4 +366,3 @@ For production deployment issues:
 **Production Ready**: ✅ Yes  
 **Last Updated**: January 2026  
 **Version**: 2.0.0
-
